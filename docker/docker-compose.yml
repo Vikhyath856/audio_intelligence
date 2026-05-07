@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  audio-api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: audio-intelligence
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=false
+      - WHISPER_MODEL=base
+      - SEPARATION_MODEL=speechbrain/sepformer-wham
+      - SENTIMENT_MODEL=j-hartmann/emotion-english-distilroberta-base
+      - MAX_AUDIO_DURATION_SECONDS=300
+    volumes:
+      # Persist downloaded model weights across container restarts
+      - model-cache:/app/pretrained_models
+      - whisper-cache:/root/.cache/whisper
+      - hf-cache:/root/.cache/huggingface
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 6G
+        reservations:
+          memory: 3G
+
+  # Optional: Redis for job queuing (Phase 2 upgrade)
+  # redis:
+  #   image: redis:7-alpine
+  #   ports:
+  #     - "6379:6379"
+
+volumes:
+  model-cache:
+  whisper-cache:
+  hf-cache:

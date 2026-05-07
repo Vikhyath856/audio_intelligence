@@ -1,0 +1,14 @@
+venv/
+myenv1/
+__pycache__/
+*.pyc
+*.pyo
+.env
+.git/
+.gitignore
+pretrained_models/
+*.wav
+*.mp3
+*.ogg
+tests/
+*.md
